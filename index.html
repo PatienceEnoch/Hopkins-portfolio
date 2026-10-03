@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio of Ashley 'Patience' Hopkins, a cloud and network engineering student focused on networking, AWS, Linux, automation, observability, and security-aware infrastructure.">
+  <meta name="description" content="Portfolio of Ashley 'Patience' Hopkins, a cloud and network engineering student focused on network automation, Python, Linux, AWS, observability, and security-aware infrastructure.">
   <title>Patience Hopkins | Cloud & Network Engineering</title>
   <style>
     :root {
@@ -175,9 +175,9 @@
 <body>
   <header>
     <div>
-      <p class="eyebrow">Cloud · Networking · Linux · Automation</p>
+      <p class="eyebrow">Cloud · Networking · Python · Network Automation</p>
       <h1>Ashley “Patience” Hopkins</h1>
-      <p class="lede">I build networks, break them on purpose, and follow the evidence until I understand what happened.</p>
+      <p class="lede">I build networks, automate the repeatable parts, break systems in controlled ways, and follow the evidence until I understand what happened.</p>
       <p class="credentials">WGU B.S. Cloud & Network Engineering — AWS Track · CompTIA A+ · CompTIA Network+ · LPI Linux Essentials · ITIL 4 Foundation</p>
       <nav aria-label="Portfolio navigation">
         <a class="button" href="#projects">View my work</a>
@@ -190,9 +190,25 @@
   <main>
     <section>
       <p class="eyebrow">Profile</p>
-      <h2>Security-aware cloud and network engineering</h2>
-      <p>I am a Cloud and Network Engineering student focused on routing, Linux, AWS, network observability, automation, and troubleshooting. The projects that teach me the most are the ones where I can build a system, introduce a controlled failure, inspect the resulting state, and prove why it behaved the way it did.</p>
-      <p>I am working toward network and cloud engineering roles where I can help build reliable infrastructure and troubleshoot across layers instead of treating networking, systems, cloud, and security as separate problems.</p>
+      <h2>Network engineering with automation built in</h2>
+      <p>I am a Cloud and Network Engineering student focused on routing, Linux, AWS, network observability, troubleshooting, and Python for network automation. The projects that teach me the most are the ones where I can build a system, introduce a controlled failure, inspect the resulting state, and prove why it behaved the way it did.</p>
+      <p>I am working toward network and cloud engineering roles where I can help build reliable infrastructure, automate repetitive operational work, and troubleshoot across layers instead of treating networking, systems, cloud, and security as separate problems.</p>
+    </section>
+
+    <section>
+      <p class="eyebrow">Network automation focus</p>
+      <h2>Learning Python through real network problems</h2>
+      <p>I am deliberately strengthening my Python fundamentals around work a network engineer actually does: collecting network state, comparing changes, validating behavior, handling structured data, testing automation, and building safe remediation workflows.</p>
+      <p>My goal is not to automate networking without understanding it. I want enough networking depth to know what should be automated, what must be verified, and how automation should fail safely.</p>
+      <ul class="tag-list">
+        <li>Python fundamentals</li>
+        <li>Network state collection</li>
+        <li>JSON & structured data</li>
+        <li>Validation</li>
+        <li>CLI tooling</li>
+        <li>Automated testing</li>
+        <li>Safe remediation</li>
+      </ul>
     </section>
 
     <section id="projects">
@@ -201,7 +217,7 @@
 
       <div class="projects">
         <article class="project featured">
-          <h3>Network Flight Recorder</h3>
+          <h3>LastKnownGood</h3>
           <p class="meta">Python · Linux · Docker · Terraform · AWS · S3 · CloudWatch · GitHub Actions</p>
           <p>A local-first network troubleshooting and observability system built around one question: <strong>what changed?</strong></p>
           <p>It captures known-good network state, detects meaningful changes, correlates evidence into likely root causes, tracks incidents through recovery, and preserves diagnostic evidence locally even when cloud connectivity is unavailable.</p>
@@ -214,7 +230,7 @@
             <li>pytest, Ruff, dependency auditing, and Terraform validation in CI</li>
           </ul>
           <div class="link-row">
-            <a class="plain-link" href="https://github.com/PatienceEnoch/network-flight-recorder">Project repository →</a>
+            <a class="plain-link" href="https://github.com/PatienceEnoch/last-known-good">Project repository →</a>
             <a class="plain-link" href="https://github.com/PatienceEnoch/Cloud-Network-Architecture-Journal/blob/main/cloud/network-flight-recorder-architecture.md">Architecture notes →</a>
           </div>
         </article>
@@ -269,7 +285,7 @@
           <li><strong>Networking:</strong> TCP/IP, IPv4, subnetting, DNS, DHCP, NAT, VLANs, routing, BGP, firewalls, IKEv2/IPsec, strongSwan, XFRM, packet analysis</li>
           <li><strong>Linux:</strong> Ubuntu, systemd, Bash, SSH, services, permissions, logs, network namespaces, veth pairs, network troubleshooting</li>
           <li><strong>Cloud & IaC:</strong> AWS, VPC networking, S3, CloudWatch, IAM, Terraform</li>
-          <li><strong>Automation:</strong> Python, FastAPI, SQLAlchemy, pytest, Ruff, GitHub Actions, JSON, CLI tooling</li>
+          <li><strong>Network automation:</strong> Python, JSON, CLI tooling, state collection, validation, testing, FastAPI, pytest, Ruff, GitHub Actions</li>
           <li><strong>Containers:</strong> Docker, Docker Compose, reproducible lab environments</li>
           <li><strong>Security:</strong> access control, evidence protection, dependency auditing, secure-by-default design</li>
         </ul>
@@ -302,14 +318,14 @@
     <section>
       <p class="eyebrow">Next direction</p>
       <h2>What I am building toward</h2>
-      <p>My next networking work is moving toward hybrid cloud architecture: connecting a simulated on-premises environment to AWS, then expanding into Transit Gateway, segmented VPCs, infrastructure as code, and network observability.</p>
+      <p>My next networking work is moving in two connected directions: deeper hybrid-cloud networking and stronger Python-based network automation. I am continuing toward a simulated on-premises environment connected to AWS while building the programming fundamentals needed to automate collection, validation, diagnostics, and repeatable network operations.</p>
       <ul class="tag-list">
         <li>CCNA concepts</li>
         <li>BGP & routing behavior</li>
         <li>AWS networking</li>
         <li>Hybrid connectivity</li>
         <li>Terraform</li>
-        <li>Python automation</li>
+        <li>Python for network automation</li>
         <li>Network observability</li>
         <li>Security-aware design</li>
       </ul>
