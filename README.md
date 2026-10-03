@@ -1,12 +1,12 @@
 # Ashley "Patience" Hopkins | Cloud & Network Engineering Portfolio
 
-I am a WGU Cloud and Network Engineering student on the AWS track, building toward security aware network and cloud engineering roles.
+I am a WGU Cloud and Network Engineering student on the AWS track, building toward network and cloud engineering roles with a growing focus on network automation, Python, and security-aware infrastructure.
 
 I learn best by building systems, breaking them in controlled ways, and tracing the evidence until I understand what actually happened.
 
 ## Featured Projects
 
-### [Network Flight Recorder](https://github.com/PatienceEnoch/network-flight-recorder)
+### [LastKnownGood](https://github.com/PatienceEnoch/last-known-good)
 
 A local first Linux network troubleshooting and observability system that captures known good state, detects meaningful changes, correlates evidence into likely root causes, tracks incidents through recovery, and preserves evidence even when cloud connectivity is unavailable.
 
@@ -44,6 +44,14 @@ I validated the complete path across routing, NAT exemption, XFRM policy/state, 
 
 A documented non exit Tor middle relay focused on Linux service administration, TCP/IP, ports, logging, and traffic validation.
 
+## Network Automation Direction
+
+I am deliberately building stronger Python fundamentals around networking problems: collecting and comparing network state, validating behavior, working with structured data, testing automation, and designing safe remediation workflows.
+
+LastKnownGood is the clearest example of this direction today. It takes a troubleshooting process that would normally involve several separate tools and turns it into a repeatable workflow with evidence collection, diagnosis, approval-gated remediation, verification, and rollback.
+
+As I continue through Python and CCNA coursework, I plan to add smaller network-automation exercises that show the progression from fundamentals to practical infrastructure tooling.
+
 ## Architecture Journal
 
 My [Cloud Network Architecture Journal](https://github.com/PatienceEnoch/Cloud-Network-Architecture-Journal) contains the engineering lessons behind the projects, including:
@@ -63,7 +71,7 @@ My [Cloud Network Architecture Journal](https://github.com/PatienceEnoch/Cloud-N
 - **Networking:** TCP/IP, IPv4, subnetting, DNS, DHCP, NAT, VLANs, routing, BGP, firewalls, IKEv2/IPsec, strongSwan, XFRM, packet analysis
 - **Linux:** Ubuntu, systemd, Bash, SSH, services, permissions, logs, network namespaces, veth pairs, troubleshooting
 - **Cloud & Infrastructure:** AWS, VPC networking, S3, CloudWatch, IAM, Terraform
-- **Development & Automation:** Python, FastAPI, SQLAlchemy, pytest, Ruff, GitHub Actions, JSON, CLI tooling
+- **Network Automation & Development:** Python, JSON, CLI tooling, state collection, validation, testing, FastAPI, pytest, Ruff, GitHub Actions
 - **Containers:** Docker, Docker Compose
 - **Security:** access control, evidence protection, dependency auditing, secure by default design
 
@@ -80,7 +88,7 @@ B.S. Cloud and Network Engineering, AWS Track, in progress
 
 ## Current Direction
 
-I am currently focused on CCNA concepts, AWS networking, BGP and routing behavior, Python automation, network observability, and hybrid cloud connectivity.
+I am currently focused on CCNA concepts, AWS networking, BGP and routing behavior, Python for network automation, network observability, and hybrid cloud connectivity.
 
 The next major architecture build is a simulated on premises environment connected to AWS, followed by Transit Gateway, segmented VPCs, Terraform automation, and observability.
 
