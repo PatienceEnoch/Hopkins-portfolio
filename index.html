@@ -4,198 +4,920 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio of Ashley 'Patience' Hopkins, a cloud and network engineering student focused on network automation, Python, Linux, AWS, observability, and security-aware infrastructure.">
+  <meta name="theme-color" content="#0b1722">
   <title>Patience Hopkins | Cloud & Network Engineering</title>
+
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("portfolio-theme");
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = savedTheme || (systemDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+
   <style>
     :root {
-      --navy:#0b1f33;
-      --navy-2:#123a59;
-      --blue:#1e6f9f;
-      --ink:#17222d;
-      --muted:#5b6875;
-      --paper:#ffffff;
-      --bg:#eef3f6;
-      --line:#d8e1e7;
-      --soft:#e9f1f6;
+      color-scheme: light;
+      --bg:#f2f6f9;
+      --bg-deep:#e8f0f5;
+      --surface:#ffffff;
+      --surface-2:#f7fafc;
+      --surface-3:#edf5f8;
+      --text:#142330;
+      --muted:#5d6d79;
+      --heading:#0b2235;
+      --line:#d6e1e8;
+      --line-strong:#bfd0db;
+      --accent:#137aa3;
+      --accent-strong:#0c5f82;
+      --accent-soft:#dff2f8;
+      --teal:#1d8f80;
+      --hero:#0b1722;
+      --hero-2:#102d42;
+      --hero-text:#f4fbff;
+      --hero-muted:#c0d5e1;
+      --chip:#e7f3f7;
+      --chip-text:#174a60;
+      --nav-bg:rgba(247,250,252,.86);
+      --shadow:0 18px 50px rgba(29,55,76,.08);
+      --shadow-hover:0 24px 62px rgba(25,60,84,.14);
+      --code-bg:#e9f1f5;
+      --focus:0 0 0 3px rgba(19,122,163,.22);
     }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg:#081018;
+      --bg-deep:#0a141e;
+      --surface:#101a24;
+      --surface-2:#0d1720;
+      --surface-3:#132431;
+      --text:#e7eff5;
+      --muted:#95a8b7;
+      --heading:#f2f8fb;
+      --line:#213442;
+      --line-strong:#2b4659;
+      --accent:#55bfe4;
+      --accent-strong:#7bd4f0;
+      --accent-soft:#123142;
+      --teal:#5ad0b7;
+      --hero:#071019;
+      --hero-2:#0d2637;
+      --hero-text:#f3fbff;
+      --hero-muted:#a8c2d0;
+      --chip:#132c39;
+      --chip-text:#bce4f2;
+      --nav-bg:rgba(8,16,24,.84);
+      --shadow:0 20px 58px rgba(0,0,0,.24);
+      --shadow-hover:0 28px 70px rgba(0,0,0,.34);
+      --code-bg:#152633;
+      --focus:0 0 0 3px rgba(85,191,228,.25);
+    }
+
+    * {
+      box-sizing:border-box;
+    }
+
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:88px;
+    }
+
     body {
       margin:0;
-      font-family:Inter, "Segoe UI", Arial, sans-serif;
-      line-height:1.65;
-      color:var(--ink);
-      background:var(--bg);
+      min-height:100vh;
+      font-family:Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height:1.68;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 7% 12%, rgba(73,159,193,.08), transparent 28rem),
+        radial-gradient(circle at 93% 32%, rgba(51,157,135,.06), transparent 26rem),
+        var(--bg);
+      transition:background-color .25s ease, color .25s ease;
     }
-    a { color:var(--blue); }
-    header {
-      padding:72px 24px 58px;
-      color:#fff;
-      background:linear-gradient(135deg,var(--navy),var(--navy-2));
+
+    a {
+      color:var(--accent);
+      text-underline-offset:3px;
     }
-    header div, main, footer div {
-      width:min(1040px,calc(100% - 40px));
-      margin:auto;
+
+    button, a {
+      -webkit-tap-highlight-color:transparent;
     }
-    .eyebrow {
-      margin:0 0 10px;
-      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-      text-transform:uppercase;
-      letter-spacing:.12em;
-      font-size:.78rem;
-      color:#b9d7e8;
+
+    a:focus-visible,
+    button:focus-visible {
+      outline:none;
+      box-shadow:var(--focus);
     }
-    h1 {
-      margin:0 0 12px;
-      font-size:clamp(2.3rem,6vw,4rem);
-      line-height:1.05;
+
+    .container {
+      width:min(1120px, calc(100% - 40px));
+      margin-inline:auto;
     }
-    .lede {
-      max-width:780px;
-      margin:0;
-      font-size:1.18rem;
-      color:#e3eef5;
+
+    .site-nav {
+      position:sticky;
+      top:0;
+      z-index:50;
+      border-bottom:1px solid var(--line);
+      background:var(--nav-bg);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
     }
-    .credentials {
-      margin-top:14px;
-      color:#bed4e2;
-      font-size:.98rem;
-    }
-    nav {
-      margin-top:28px;
+
+    .nav-inner {
+      min-height:66px;
       display:flex;
-      flex-wrap:wrap;
-      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
     }
-    .button {
-      display:inline-block;
-      padding:10px 16px;
-      border-radius:8px;
-      color:#fff;
-      background:var(--blue);
+
+    .brand {
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      color:var(--heading);
       text-decoration:none;
+      font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size:.92rem;
+      font-weight:800;
+      letter-spacing:-.02em;
+      white-space:nowrap;
+    }
+
+    .brand-mark {
+      width:30px;
+      height:30px;
+      display:grid;
+      place-items:center;
+      border:1px solid var(--line-strong);
+      border-radius:9px;
+      color:var(--accent);
+      background:var(--surface);
+      font-size:.76rem;
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:4px;
+      margin-left:auto;
+    }
+
+    .nav-links a {
+      padding:8px 10px;
+      border-radius:8px;
+      color:var(--muted);
+      text-decoration:none;
+      font-size:.9rem;
       font-weight:700;
     }
+
+    .nav-links a:hover {
+      color:var(--heading);
+      background:var(--surface);
+    }
+
+    .nav-controls {
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .theme-toggle,
+    .menu-toggle {
+      min-height:38px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      color:var(--text);
+      background:var(--surface);
+      cursor:pointer;
+      font:inherit;
+      font-weight:800;
+    }
+
+    .theme-toggle {
+      width:42px;
+      padding:0;
+      display:grid;
+      place-items:center;
+      font-size:1rem;
+    }
+
+    .theme-toggle:hover,
+    .menu-toggle:hover {
+      border-color:var(--line-strong);
+      transform:translateY(-1px);
+    }
+
+    .menu-toggle {
+      display:none;
+      padding:0 12px;
+      font-size:.84rem;
+    }
+
+    .hero {
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+      color:var(--hero-text);
+      background:
+        linear-gradient(130deg, var(--hero) 0%, var(--hero-2) 62%, #0d3a4d 100%);
+    }
+
+    .hero::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-2;
+      opacity:.42;
+      background-image:
+        linear-gradient(rgba(110,205,230,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(110,205,230,.08) 1px, transparent 1px);
+      background-size:46px 46px;
+      mask-image:linear-gradient(to bottom, #000 0%, rgba(0,0,0,.55) 70%, transparent 100%);
+    }
+
+    .hero::after {
+      content:"";
+      position:absolute;
+      width:560px;
+      height:560px;
+      right:-180px;
+      top:-210px;
+      z-index:-1;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(85,191,228,.20), rgba(85,191,228,0) 68%);
+    }
+
+    .hero-inner {
+      min-height:575px;
+      padding:92px 0 82px;
+      display:grid;
+      grid-template-columns:minmax(0, 1.35fr) minmax(280px, .65fr);
+      gap:64px;
+      align-items:center;
+    }
+
+    .eyebrow {
+      margin:0 0 12px;
+      font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      text-transform:uppercase;
+      letter-spacing:.15em;
+      font-size:.75rem;
+      font-weight:800;
+      color:var(--accent);
+    }
+
+    .hero .eyebrow {
+      color:#80d4ef;
+    }
+
+    h1, h2, h3 {
+      margin-top:0;
+      color:var(--heading);
+      letter-spacing:-.035em;
+    }
+
+    .hero h1 {
+      max-width:780px;
+      margin:0 0 12px;
+      color:var(--hero-text);
+      font-size:clamp(3rem, 8vw, 5.75rem);
+      line-height:.98;
+      letter-spacing:-.065em;
+    }
+
+    .role-line {
+      margin:0 0 22px;
+      color:#81d4ef;
+      font-size:clamp(1.08rem, 2.5vw, 1.45rem);
+      font-weight:750;
+      letter-spacing:-.02em;
+    }
+
+    .lede {
+      max-width:760px;
+      margin:0;
+      color:var(--hero-muted);
+      font-size:clamp(1.08rem, 2vw, 1.24rem);
+    }
+
+    .hero-tags {
+      display:flex;
+      flex-wrap:wrap;
+      gap:9px;
+      margin:26px 0 0;
+      padding:0;
+      list-style:none;
+    }
+
+    .hero-tags li {
+      margin:0;
+      padding:7px 11px;
+      border:1px solid rgba(168,215,230,.18);
+      border-radius:999px;
+      color:#d9eff7;
+      background:rgba(255,255,255,.055);
+      font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size:.82rem;
+    }
+
+    .hero-actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:11px;
+      margin-top:30px;
+    }
+
+    .button {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:44px;
+      padding:10px 16px;
+      border:1px solid transparent;
+      border-radius:10px;
+      color:#fff;
+      background:var(--accent);
+      text-decoration:none;
+      font-weight:800;
+      transition:transform .18s ease, border-color .18s ease, background-color .18s ease;
+    }
+
+    .button:hover {
+      transform:translateY(-2px);
+      background:var(--accent-strong);
+    }
+
+    .hero .button {
+      color:#06141d;
+      background:#7ad4ef;
+    }
+
+    .hero .button:hover {
+      background:#99e0f4;
+    }
+
     .button.secondary {
-      background:transparent;
-      border:1px solid #9fc0d4;
+      color:var(--hero-text);
+      border-color:rgba(188,223,234,.32);
+      background:rgba(255,255,255,.04);
     }
-    main { padding:30px 0 60px; }
-    section {
-      margin:22px 0;
-      padding:30px;
-      background:var(--paper);
+
+    .button.secondary:hover {
+      border-color:rgba(188,223,234,.58);
+      background:rgba(255,255,255,.08);
+    }
+
+    .hero-panel {
+      position:relative;
+      padding:24px;
+      border:1px solid rgba(159,213,231,.18);
+      border-radius:20px;
+      background:rgba(7,20,31,.48);
+      box-shadow:0 28px 70px rgba(0,0,0,.18);
+      backdrop-filter:blur(10px);
+    }
+
+    .panel-line {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:13px 0;
+      border-bottom:1px solid rgba(159,213,231,.12);
+    }
+
+    .panel-line:last-child {
+      border-bottom:0;
+    }
+
+    .panel-key {
+      color:#90abba;
+      font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size:.78rem;
+      text-transform:uppercase;
+      letter-spacing:.1em;
+    }
+
+    .panel-value {
+      color:#edf9fd;
+      text-align:right;
+      font-size:.9rem;
+      font-weight:800;
+    }
+
+    .status-dot {
+      display:inline-block;
+      width:8px;
+      height:8px;
+      margin-right:7px;
+      border-radius:50%;
+      background:#5ad0b7;
+      box-shadow:0 0 0 4px rgba(90,208,183,.12);
+    }
+
+    main {
+      padding:44px 0 72px;
+    }
+
+    .section-card {
+      margin:24px 0;
+      padding:36px;
       border:1px solid var(--line);
-      border-radius:14px;
-      box-shadow:0 8px 24px rgba(15,39,66,.05);
+      border-radius:20px;
+      background:var(--surface);
+      box-shadow:var(--shadow);
     }
-    h2 {
-      margin:0 0 14px;
-      color:var(--navy);
-      font-size:1.55rem;
+
+    .section-card h2 {
+      margin-bottom:14px;
+      font-size:clamp(1.65rem, 3vw, 2.15rem);
+      line-height:1.12;
     }
-    h3 {
-      margin:0 0 6px;
-      color:var(--navy);
-      font-size:1.2rem;
+
+    .section-card > p:not(.eyebrow) {
+      max-width:900px;
     }
-    p { margin:8px 0; }
-    ul { margin:10px 0 0; padding-left:21px; }
-    li { margin:6px 0; }
-    .grid {
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:20px;
+
+    p {
+      margin:9px 0;
     }
-    .projects {
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:18px;
-      margin-top:18px;
+
+    ul {
+      margin:12px 0 0;
+      padding-left:21px;
     }
-    .project {
-      padding:22px;
-      border:1px solid var(--line);
-      border-radius:12px;
-      background:#fbfdfe;
+
+    li {
+      margin:7px 0;
     }
-    .project.featured {
-      grid-column:1 / -1;
-      background:var(--soft);
-      border-color:#bfd3df;
+
+    code {
+      padding:2px 5px;
+      border-radius:5px;
+      color:var(--heading);
+      background:var(--code-bg);
+      font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size:.9em;
     }
-    .meta {
-      color:var(--muted);
-      font-size:.94rem;
-    }
+
     .tag-list {
       display:flex;
       flex-wrap:wrap;
       gap:9px;
+      margin-top:20px;
       padding:0;
       list-style:none;
     }
+
     .tag-list li {
       margin:0;
-      padding:6px 10px;
+      padding:7px 11px;
+      border:1px solid var(--line);
       border-radius:999px;
-      background:var(--soft);
-      color:#173d58;
-      font-size:.9rem;
+      color:var(--chip-text);
+      background:var(--chip);
+      font-size:.86rem;
+      font-weight:750;
     }
+
+    .projects-shell {
+      padding:0;
+      overflow:hidden;
+    }
+
+    .projects-intro {
+      padding:36px 36px 4px;
+    }
+
+    .projects {
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:16px;
+      padding:26px 36px 36px;
+    }
+
+    .project {
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      min-height:100%;
+      padding:26px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:var(--surface-2);
+      transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .project:hover {
+      transform:translateY(-3px);
+      border-color:var(--line-strong);
+      box-shadow:var(--shadow-hover);
+    }
+
+    .project.featured {
+      grid-column:1 / -1;
+      padding:32px;
+      border-color:var(--line-strong);
+      background:
+        linear-gradient(135deg, var(--surface-3) 0%, var(--surface) 72%);
+    }
+
+    .project.featured::before {
+      content:"";
+      position:absolute;
+      top:0;
+      left:28px;
+      right:28px;
+      height:3px;
+      border-radius:0 0 999px 999px;
+      background:linear-gradient(90deg, var(--accent), var(--teal));
+    }
+
+    .project-topline {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:12px;
+    }
+
+    .project-number {
+      color:var(--accent);
+      font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size:.78rem;
+      font-weight:900;
+      letter-spacing:.11em;
+    }
+
+    .project-badge {
+      padding:5px 9px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--muted);
+      background:var(--surface);
+      font-size:.73rem;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .project h3 {
+      margin:0 0 7px;
+      font-size:1.34rem;
+      line-height:1.2;
+    }
+
+    .project.featured h3 {
+      font-size:clamp(1.55rem, 3vw, 2rem);
+    }
+
+    .meta {
+      color:var(--muted);
+      font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size:.82rem;
+      line-height:1.55;
+    }
+
+    .project p {
+      color:var(--text);
+    }
+
+    .project ul {
+      color:var(--muted);
+    }
+
     .link-row {
-      margin-top:16px;
       display:flex;
       flex-wrap:wrap;
       gap:14px;
+      margin-top:auto;
+      padding-top:18px;
     }
+
     .plain-link {
-      font-weight:700;
+      color:var(--accent);
       text-decoration:none;
+      font-weight:850;
     }
+
+    .plain-link:hover {
+      color:var(--accent-strong);
+      text-decoration:underline;
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:24px;
+    }
+
+    .grid .section-card {
+      margin:0;
+    }
+
+    .toolkit-list {
+      padding:0;
+      list-style:none;
+    }
+
+    .toolkit-list li {
+      padding:12px 0;
+      margin:0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .toolkit-list li:last-child {
+      border-bottom:0;
+    }
+
+    .toolkit-list strong {
+      color:var(--heading);
+    }
+
     blockquote {
-      margin:18px 0 0;
-      padding:14px 18px;
-      border-left:4px solid var(--blue);
-      background:#f7fafc;
-      color:#334653;
+      margin:24px 0 0;
+      padding:22px 24px;
+      border:1px solid var(--line-strong);
+      border-left:4px solid var(--accent);
+      border-radius:12px;
+      color:var(--heading);
+      background:var(--surface-3);
+      font-size:clamp(1.08rem, 2vw, 1.26rem);
+      font-weight:750;
     }
+
+    .contact-card {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:28px;
+    }
+
+    .contact-links {
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-end;
+    }
+
+    .contact-links a {
+      display:inline-flex;
+      align-items:center;
+      min-height:40px;
+      padding:8px 13px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      color:var(--text);
+      background:var(--surface-2);
+      text-decoration:none;
+      font-weight:800;
+    }
+
+    .contact-links a:hover {
+      border-color:var(--line-strong);
+      color:var(--accent);
+    }
+
     footer {
-      padding:26px 0;
-      color:#dce8f2;
-      background:var(--navy);
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      background:var(--surface-2);
     }
-    footer a { color:#dce8f2; }
+
+    .footer-inner {
+      min-height:82px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      font-size:.9rem;
+    }
+
+    .footer-note {
+      font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size:.8rem;
+    }
+
+    @media (max-width:900px) {
+      .hero-inner {
+        min-height:auto;
+        grid-template-columns:1fr;
+        gap:34px;
+        padding:72px 0 64px;
+      }
+
+      .hero-panel {
+        max-width:640px;
+      }
+
+      .grid {
+        grid-template-columns:1fr;
+      }
+    }
+
     @media (max-width:760px) {
-      .grid, .projects { grid-template-columns:1fr; }
-      .project.featured { grid-column:auto; }
-      section { padding:22px; }
+      .container {
+        width:min(100% - 28px, 1120px);
+      }
+
+      .menu-toggle {
+        display:inline-flex;
+        align-items:center;
+      }
+
+      .nav-links {
+        display:none;
+        position:absolute;
+        top:58px;
+        left:14px;
+        right:14px;
+        padding:10px;
+        flex-direction:column;
+        align-items:stretch;
+        border:1px solid var(--line);
+        border-radius:14px;
+        background:var(--surface);
+        box-shadow:var(--shadow-hover);
+      }
+
+      .nav-links.open {
+        display:flex;
+      }
+
+      .nav-links a {
+        padding:10px 12px;
+      }
+
+      .hero h1 {
+        font-size:clamp(2.7rem, 15vw, 4.4rem);
+      }
+
+      .section-card,
+      .projects-intro {
+        padding:26px;
+      }
+
+      .projects {
+        grid-template-columns:1fr;
+        padding:18px 26px 26px;
+      }
+
+      .project.featured {
+        grid-column:auto;
+        padding:26px;
+      }
+
+      .contact-card {
+        align-items:flex-start;
+        flex-direction:column;
+      }
+
+      .contact-links {
+        justify-content:flex-start;
+      }
+
+      .footer-inner {
+        padding:22px 0;
+        min-height:auto;
+        align-items:flex-start;
+        flex-direction:column;
+      }
+    }
+
+    @media (max-width:480px) {
+      .brand {
+        font-size:.82rem;
+      }
+
+      .brand-mark {
+        display:none;
+      }
+
+      .hero-actions .button {
+        width:100%;
+      }
+
+      .hero-panel {
+        padding:19px;
+      }
+
+      .panel-line {
+        align-items:flex-start;
+        flex-direction:column;
+        gap:4px;
+      }
+
+      .panel-value {
+        text-align:left;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior:auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition:none !important;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <p class="eyebrow">Cloud · Networking · Python · Network Automation</p>
-      <h1>Ashley “Patience” Hopkins</h1>
-      <p class="lede">I build networks, automate the repeatable parts, break systems in controlled ways, and follow the evidence until I understand what happened.</p>
-      <p class="credentials">WGU B.S. Cloud & Network Engineering — AWS Track · CompTIA A+ · CompTIA Network+ · LPI Linux Essentials · ITIL 4 Foundation</p>
-      <nav aria-label="Portfolio navigation">
-        <a class="button" href="#projects">View my work</a>
-        <a class="button secondary" href="https://github.com/PatienceEnoch">GitHub</a>
-        <a class="button secondary" href="https://www.linkedin.com/in/ashley-hopkins-432244329/">LinkedIn</a>
-      </nav>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Patience Hopkins home">
+        <span class="brand-mark">PH</span>
+        <span>patience.hopkins</span>
+      </a>
+
+      <div class="nav-links" id="primary-nav">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#journal">Journal</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-controls">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+          <span aria-hidden="true">◐</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">Cloud · Networking · Python · Network Automation</p>
+        <h1>Ashley “Patience” Hopkins</h1>
+        <p class="role-line">Cloud & Network Engineer · Security-aware infrastructure · Network automation</p>
+        <p class="lede">I build networks, automate the repeatable parts, break systems in controlled ways, and follow the evidence until I understand what happened.</p>
+
+        <ul class="hero-tags" aria-label="Core technologies">
+          <li>Python</li>
+          <li>Linux</li>
+          <li>BGP</li>
+          <li>AWS</li>
+          <li>Terraform</li>
+          <li>Docker</li>
+        </ul>
+
+        <div class="hero-actions">
+          <a class="button" href="#projects">View my work</a>
+          <a class="button secondary" href="https://github.com/PatienceEnoch">GitHub</a>
+          <a class="button secondary" href="https://www.linkedin.com/in/ashley-hopkins-432244329/">LinkedIn</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Profile summary">
+        <div class="panel-line">
+          <span class="panel-key">Focus</span>
+          <span class="panel-value"><span class="status-dot"></span>Network automation</span>
+        </div>
+        <div class="panel-line">
+          <span class="panel-key">Degree</span>
+          <span class="panel-value">WGU Cloud & Network Engineering</span>
+        </div>
+        <div class="panel-line">
+          <span class="panel-key">Track</span>
+          <span class="panel-value">AWS</span>
+        </div>
+        <div class="panel-line">
+          <span class="panel-key">Certifications</span>
+          <span class="panel-value">A+ · Network+ · Linux Essentials · ITIL 4</span>
+        </div>
+        <div class="panel-line">
+          <span class="panel-key">Build style</span>
+          <span class="panel-value">Test · break · observe · prove</span>
+        </div>
+      </aside>
     </div>
   </header>
 
-  <main>
-    <section>
+  <main class="container">
+    <section class="section-card" id="about">
       <p class="eyebrow">Profile</p>
       <h2>Network engineering with automation built in</h2>
       <p>I am a Cloud and Network Engineering student focused on routing, Linux, AWS, network observability, troubleshooting, and Python for network automation. The projects that teach me the most are the ones where I can build a system, introduce a controlled failure, inspect the resulting state, and prove why it behaved the way it did.</p>
       <p>I am working toward network and cloud engineering roles where I can help build reliable infrastructure, automate repetitive operational work, and troubleshoot across layers instead of treating networking, systems, cloud, and security as separate problems.</p>
     </section>
 
-    <section>
+    <section class="section-card">
       <p class="eyebrow">Network automation focus</p>
       <h2>Learning Python through real network problems</h2>
       <p>I am deliberately strengthening my Python fundamentals around work a network engineer actually does: collecting network state, comparing changes, validating behavior, handling structured data, testing automation, and building safe remediation workflows.</p>
@@ -211,12 +933,19 @@
       </ul>
     </section>
 
-    <section id="projects">
-      <p class="eyebrow">Selected work</p>
-      <h2>Projects I can explain from the inside out</h2>
+    <section class="section-card projects-shell" id="projects">
+      <div class="projects-intro">
+        <p class="eyebrow">Selected work</p>
+        <h2>Projects I can explain from the inside out</h2>
+        <p>The work below is built to make the underlying behavior visible: routing decisions, failure modes, state changes, evidence, recovery, and automation.</p>
+      </div>
 
       <div class="projects">
         <article class="project featured">
+          <div class="project-topline">
+            <span class="project-number">01 / FLAGSHIP</span>
+            <span class="project-badge">Network diagnostics</span>
+          </div>
           <h3>LastKnownGood</h3>
           <p class="meta">Python · Linux · Docker · Terraform · AWS · S3 · CloudWatch · GitHub Actions</p>
           <p>A local-first network troubleshooting and observability system built around one question: <strong>what changed?</strong></p>
@@ -236,6 +965,10 @@
         </article>
 
         <article class="project">
+          <div class="project-topline">
+            <span class="project-number">02</span>
+            <span class="project-badge">Routing</span>
+          </div>
           <h3>Mini Internet</h3>
           <p class="meta">BGP · FRRouting · Docker Compose · Linux · IPv4 · Failover testing</p>
           <p>Three routers, three private autonomous systems, and a link I can deliberately turn off.</p>
@@ -246,6 +979,10 @@
         </article>
 
         <article class="project">
+          <div class="project-topline">
+            <span class="project-number">03</span>
+            <span class="project-badge">Automation</span>
+          </div>
           <h3>Shipment Tracker</h3>
           <p class="meta">Python · FastAPI · SQLAlchemy · SQLite · Email automation · GitHub Actions</p>
           <p>A workflow application built around a real operational problem: determining whether a sales order received a shipping label and whether the carrier actually acquired the package within the expected time window.</p>
@@ -256,6 +993,10 @@
         </article>
 
         <article class="project">
+          <div class="project-topline">
+            <span class="project-number">04</span>
+            <span class="project-badge">Secure connectivity</span>
+          </div>
           <h3>Site-to-Site IPsec VPN Lab</h3>
           <p class="meta">Linux · strongSwan · IKEv2 · IPsec · XFRM · nftables · tcpdump · systemd</p>
           <p>A routed VPN lab connecting a local Ubuntu network to a simulated cloud network through two Linux gateways. I traced the packet path across routing, NAT, IPsec policy, encryption, forwarding, ARP, and the return path instead of stopping at “the tunnel is up.”</p>
@@ -267,6 +1008,10 @@
         </article>
 
         <article class="project">
+          <div class="project-topline">
+            <span class="project-number">05</span>
+            <span class="project-badge">Linux services</span>
+          </div>
           <h3>Tor Middle Relay</h3>
           <p class="meta">Linux · TCP/IP · Services · Logging · Traffic validation</p>
           <p>A documented non-exit Tor middle-relay deployment used to practice Linux service administration, networking, port configuration, logging, and traffic validation.</p>
@@ -277,11 +1022,11 @@
       </div>
     </section>
 
-    <div class="grid">
-      <section>
+    <div class="grid" id="skills">
+      <section class="section-card">
         <p class="eyebrow">Toolkit</p>
         <h2>What I work with</h2>
-        <ul>
+        <ul class="toolkit-list">
           <li><strong>Networking:</strong> TCP/IP, IPv4, subnetting, DNS, DHCP, NAT, VLANs, routing, BGP, firewalls, IKEv2/IPsec, strongSwan, XFRM, packet analysis</li>
           <li><strong>Linux:</strong> Ubuntu, systemd, Bash, SSH, services, permissions, logs, network namespaces, veth pairs, network troubleshooting</li>
           <li><strong>Cloud & IaC:</strong> AWS, VPC networking, S3, CloudWatch, IAM, Terraform</li>
@@ -291,7 +1036,7 @@
         </ul>
       </section>
 
-      <section>
+      <section class="section-card">
         <p class="eyebrow">Education</p>
         <h2>Education & certifications</h2>
         <p><strong>Western Governors University</strong><br>B.S. Cloud and Network Engineering — AWS Track<br><span class="meta">In progress</span></p>
@@ -305,7 +1050,7 @@
       </section>
     </div>
 
-    <section>
+    <section class="section-card" id="journal">
       <p class="eyebrow">Technical journal</p>
       <h2>Cloud Network Architecture Journal</h2>
       <p>I keep a separate architecture journal for the lessons behind the projects: BGP path selection and convergence, failure domains, local-first observability, guarded remediation, distributed systems, cloud design, and the reasoning I want to carry into future infrastructure work.</p>
@@ -315,7 +1060,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="section-card">
       <p class="eyebrow">Next direction</p>
       <h2>What I am building toward</h2>
       <p>My next networking work is moving in two connected directions: deeper hybrid-cloud networking and stronger Python-based network automation. I am continuing toward a simulated on-premises environment connected to AWS while building the programming fundamentals needed to automate collection, validation, diagnostics, and repeatable network operations.</p>
@@ -331,19 +1076,66 @@
       </ul>
     </section>
 
-    <section>
-      <p class="eyebrow">Contact</p>
-      <h2>Find me</h2>
-      <p>
-        <a href="mailto:ahopki29@wgu.edu">ahopki29@wgu.edu</a> ·
-        <a href="https://www.linkedin.com/in/ashley-hopkins-432244329/">LinkedIn</a> ·
+    <section class="section-card contact-card" id="contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Find me</h2>
+        <p>GitHub for the builds. The journal for the reasoning. LinkedIn for the professional side.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:ahopki29@wgu.edu">Email</a>
+        <a href="https://www.linkedin.com/in/ashley-hopkins-432244329/">LinkedIn</a>
         <a href="https://github.com/PatienceEnoch">GitHub</a>
-      </p>
+      </div>
     </section>
   </main>
 
   <footer>
-    <div>© 2026 Ashley “Patience” Hopkins</div>
+    <div class="container footer-inner">
+      <span>© 2026 Ashley “Patience” Hopkins</span>
+      <span class="footer-note">Networks · automation · evidence · recovery</span>
+    </div>
   </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeButton = document.getElementById("theme-toggle");
+      var menuButton = document.getElementById("menu-toggle");
+      var nav = document.getElementById("primary-nav");
+
+      function updateThemeButton() {
+        var dark = root.dataset.theme === "dark";
+        themeButton.querySelector("span").textContent = dark ? "☀" : "☾";
+        themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        themeButton.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+      }
+
+      themeButton.addEventListener("click", function () {
+        var nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = nextTheme;
+        try {
+          localStorage.setItem("portfolio-theme", nextTheme);
+        } catch (error) {}
+        updateThemeButton();
+      });
+
+      menuButton.addEventListener("click", function () {
+        var isOpen = nav.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.textContent = isOpen ? "Close" : "Menu";
+      });
+
+      nav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          nav.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.textContent = "Menu";
+        });
+      });
+
+      updateThemeButton();
+    })();
+  </script>
 </body>
 </html>
