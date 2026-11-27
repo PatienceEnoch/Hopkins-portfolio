@@ -950,6 +950,7 @@
           <p class="meta">Python · Linux · Docker · Terraform · AWS · S3 · CloudWatch · GitHub Actions</p>
           <p>A local-first network troubleshooting and observability system built around one question: <strong>what changed?</strong></p>
           <p>It captures known-good network state, detects meaningful changes, correlates evidence into likely root causes, tracks incidents through recovery, and preserves diagnostic evidence locally even when cloud connectivity is unavailable.</p>
+          <p>In an isolated Docker lab, LastKnownGood diagnosed a missing default route and verified that approval-gated recovery restored the known-good route.</p>
           <ul>
             <li>Reproducible Docker failure injection</li>
             <li>Evidence-backed diagnosis and incident lifecycle tracking</li>
@@ -960,6 +961,7 @@
           </ul>
           <div class="link-row">
             <a class="plain-link" href="https://github.com/PatienceEnoch/last-known-good">Project repository →</a>
+            <a class="plain-link" href="https://github.com/PatienceEnoch/last-known-good/blob/main/docs/validation-status.md">Validation record →</a>
             <a class="plain-link" href="https://github.com/PatienceEnoch/Cloud-Network-Architecture-Journal/blob/main/cloud/network-flight-recorder-architecture.md">Architecture notes →</a>
           </div>
         </article>
@@ -973,22 +975,23 @@
           <p class="meta">BGP · FRRouting · Docker Compose · Linux · IPv4 · Failover testing</p>
           <p>Three routers, three private autonomous systems, and a link I can deliberately turn off.</p>
           <p>I built the lab to watch BGP choose an alternate path during failure. I then compared the default 60/180-second BGP timers with 3/9-second timers and documented the difference between having a backup route and actually converging quickly enough to use it.</p>
+          <p>In two manual runs, the shorter timer settings reduced lost ping replies from 176 to 7. Both runs recovered through the third router.</p>
           <div class="link-row">
-            <a class="plain-link" href="https://github.com/PatienceEnoch/mini-internet">Project repository →</a>
+            <a class="plain-link" href="https://github.com/PatienceEnoch/mini-internet#timer-comparison-during-failure">Failover comparison →</a>
           </div>
         </article>
 
         <article class="project">
           <div class="project-topline">
             <span class="project-number">03</span>
-            <span class="project-badge">Automation</span>
+            <span class="project-badge">Network automation</span>
           </div>
-          <h3>Shipment Tracker</h3>
-          <p class="meta">Python · FastAPI · SQLAlchemy · SQLite · Email automation · GitHub Actions</p>
-          <p>A workflow application built around a real operational problem: determining whether a sales order received a shipping label and whether the carrier actually acquired the package within the expected time window.</p>
-          <p>The project includes persistent order state, overdue alerts, deduplication, API endpoints, a browser dashboard, and automated tests.</p>
+          <h3>Software-Defined Networking Lab</h3>
+          <p class="meta">Python · GNS3 · OpenDaylight · OpenFlow 1.3 · RESTCONF</p>
+          <p>I used Python and RESTCONF to deploy an OpenFlow drop rule through OpenDaylight. The switch counted five matching ICMP packets, and the PC2-to-PC1 ping recovered from 0/5 to 5/5 replies after rollback.</p>
           <div class="link-row">
-            <a class="plain-link" href="https://github.com/PatienceEnoch/shipment-tracker">Project repository →</a>
+            <a class="plain-link" href="https://github.com/PatienceEnoch/software-defined-networking-lab">Project repository →</a>
+            <a class="plain-link" href="https://github.com/PatienceEnoch/software-defined-networking-lab#policy-and-results">Firewall test and rollback →</a>
           </div>
         </article>
 
@@ -1010,6 +1013,34 @@
         <article class="project">
           <div class="project-topline">
             <span class="project-number">05</span>
+            <span class="project-badge">Container networking</span>
+          </div>
+          <h3>Tiny CNI</h3>
+          <p class="meta">Python · Linux namespaces · veth · bridge · NAT</p>
+          <p>I built a Python tool that connects Linux network namespaces through veth pairs and a bridge, assigns IPv4 addresses, and checks endpoint health. In the lab, a namespace resolved DNS and completed an HTTPS request with HTTP/2 200.</p>
+          <div class="link-row">
+            <a class="plain-link" href="https://github.com/PatienceEnoch/tiny-cni">Project repository →</a>
+            <a class="plain-link" href="https://github.com/PatienceEnoch/tiny-cni#checked-in-the-development-lab">Development lab results →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-topline">
+            <span class="project-number">06</span>
+            <span class="project-badge">Supporting software</span>
+          </div>
+          <h3>Shipment Tracker</h3>
+          <p class="meta">Python · FastAPI · SQLAlchemy · SQLite · Email automation · GitHub Actions</p>
+          <p>A workflow application built around a real operational problem: determining whether a sales order received a shipping label and whether the carrier actually acquired the package within the expected time window.</p>
+          <p>The project includes persistent order state, overdue alerts, deduplication, API endpoints, a browser dashboard, and automated tests. FedEx possession events are simulated.</p>
+          <div class="link-row">
+            <a class="plain-link" href="https://github.com/PatienceEnoch/shipment-tracker">Project repository →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-topline">
+            <span class="project-number">07</span>
             <span class="project-badge">Linux services</span>
           </div>
           <h3>Tor Middle Relay</h3>
